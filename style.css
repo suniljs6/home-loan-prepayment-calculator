@@ -1,0 +1,294 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    max-width: 1200px; /* Increased max-width to accommodate graph */
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+h1 {
+    text-align: center;
+    color: #0056b3;
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+h2 {
+    color: #007bff;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-top: 35px;
+    margin-bottom: 25px;
+    font-size: 1.6em;
+}
+.right-panel h2 { /* Specific styling for graph title */
+    color: #343a40; /* Slightly darker */
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-top: 35px;
+    margin-bottom: 25px;
+    font-size: 1.6em;
+}
+
+
+h3 {
+    color: #343a40;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.description {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Flexbox for main content area */
+.main-content-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    gap: 30px; /* Space between left and right panels */
+}
+
+.left-panel {
+    flex: 1; /* Takes up available space */
+    min-width: 400px; /* Minimum width before wrapping */
+}
+
+.right-panel {
+    flex: 1; /* Takes up available space */
+    min-width: 400px; /* Minimum width before wrapping */
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.chart-container {
+    position: relative;
+    height: 400px; /* Fixed height for the chart */
+    width: 100%;
+}
+
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.input-group input[type="number"] {
+    width: calc(100% - 20px);
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    -moz-appearance: textfield; /* Hide arrows for Firefox */
+}
+
+.input-group input[type="number"]::-webkit-outer-spin-button,
+.input-group input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Hide arrows for Chrome, Safari, Edge */
+    margin: 0;
+}
+
+.input-group input[type="number"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out, box-shadow 0.2s ease-in-out;
+    margin: 0 10px;
+}
+
+button#calculateBtn {
+    background-color: #007bff;
+    color: white;
+}
+
+button#calculateBtn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.secondary-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.3);
+}
+
+.results-section {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 30px;
+}
+.amortization-table-section { /* Added specific margin-top for table section */
+    margin-top: 40px;
+}
+
+
+.result-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #e9ecef;
+}
+
+.result-group:last-of-type {
+    border-bottom: none;
+}
+
+.result-group p {
+    margin: 0;
+    font-size: 1.1em;
+    color: #495057;
+}
+
+.result-value {
+    font-size: 1.3em !important;
+    font-weight: 700;
+    color: #0056b3;
+}
+
+.result-group.highlight .result-value {
+    color: #28a745; /* Green for positive impact */
+}
+
+.result-sub-value {
+    font-size: 0.9em !important;
+    color: #6c757d;
+    font-weight: 400;
+    margin-left: 10px;
+}
+
+.result-group.highlight {
+    background-color: #e6ffed; /* Light green background */
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #d4edda;
+}
+
+.error-message {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    display: none; /* Hidden by default */
+}
+
+/* Amortization table styling */
+.amortization-table-container {
+    max-height: 400px; /* Scrollable height */
+    overflow-y: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    margin-top: 20px;
+    display: none; /* Hidden by default */
+}
+
+.amortization-table-container.hidden {
+    display: none;
+}
+
+#amortizationTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+    background-color: #fff;
+}
+
+#amortizationTable thead {
+    position: sticky; /* Sticky header for scrolling */
+    top: 0;
+    background-color: #007bff;
+    color: white;
+    z-index: 10;
+}
+
+#amortizationTable th,
+#amortizationTable td {
+    padding: 12px 15px;
+    border: 1px solid #dee2e6;
+    text-align: right; /* Align numbers right */
+}
+#amortizationTable th:nth-child(1),
+#amortizationTable td:nth-child(1) {
+    text-align: center; /* Month number center */
+}
+
+
+#amortizationTable tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+#amortizationTable tbody tr:hover {
+    background-color: #e2f2ff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .main-content-wrapper {
+        flex-direction: column; /* Stack panels vertically on smaller screens */
+    }
+    .left-panel, .right-panel {
+        min-width: unset; /* Remove min-width to allow full width */
+        width: 100%;
+    }
+    .container {
+        padding: 20px;
+    }
+}

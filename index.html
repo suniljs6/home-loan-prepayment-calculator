@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Loan Prepayment Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Include Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Home Loan Prepayment Impact Calculator</h1>
+        <p class="description">Calculate how monthly and/or one-time prepayments can reduce your loan tenure and save interest in Indian Rupees.</p>
+
+        <div class="main-content-wrapper">
+            <div class="left-panel">
+                <div class="input-section">
+                    <h2>Your Loan Details</h2>
+                    <div class="input-group">
+                        <label for="principalLeft">Principal Left (₹):</label>
+                        <input type="number" id="principalLeft" value="2500000" min="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="annualInterestRate">Annual Interest Rate (%):</label>
+                        <input type="number" id="annualInterestRate" value="7.5" step="0.01" min="0" max="100" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="currentMonthsLeft">Current Months Left:</label>
+                        <input type="number" id="currentMonthsLeft" value="240" min="1" required>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <h2>Prepayment Strategy</h2>
+                    <div class="input-group">
+                        <label for="monthlyPrepayment">Recurring Monthly Prepayment (₹):</label>
+                        <input type="number" id="monthlyPrepayment" value="1000" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="lumpSumPrepayment">One-Time Lump Sum Prepayment (₹):</label>
+                        <input type="number" id="lumpSumPrepayment" value="50000" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="lumpSumMonth">Apply Lump Sum in Month (from now):</label>
+                        <input type="number" id="lumpSumMonth" value="6" min="1">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="calculateBtn">Calculate Impact</button>
+                    <button id="resetBtn" class="secondary-btn">Reset</button>
+                </div>
+
+                <div class="results-section">
+                    <h2>💰 Your Prepayment Impact</h2>
+                    <div id="errorMessage" class="error-message"></div>
+
+                    <div class="result-group">
+                        <p>Original Monthly EMI:</p>
+                        <p class="result-value" id="originalEmi">₹ 0.00</p>
+                    </div>
+                    <div class="result-group highlight">
+                        <p>New Tenure (Months/Years):</p>
+                        <p class="result-value" id="newTenureMonths">0 months</p>
+                        <p class="result-sub-value" id="newTenureYears">(0.00 years)</p>
+                    </div>
+                    <div class="result-group highlight">
+                        <p>Months Saved:</p>
+                        <p class="result-value" id="monthsSaved">0</p>
+                    </div>
+                    <div class="result-group highlight">
+                        <p>Total Interest Saved:</p>
+                        <p class="result-value" id="interestSaved">₹ 0.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <h2>📉 Principal Balance Over Time</h2>
+                <div class="chart-container">
+                    <canvas id="amortizationChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="results-section amortization-table-section">
+            <h3>Detailed Amortization (with Prepayment)</h3>
+            <!-- Changed button text and behavior -->
+            <button id="downloadAmortizationBtn" class="secondary-btn">Download Amortization Schedule (CSV)</button>
+            <div class="amortization-table-container"> <!-- Removed 'hidden' class by default -->
+                <table id="amortizationTable">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Starting Principal</th>
+                            <th>EMI (Paid)</th>
+                            <th>Rec. Prepayment</th>
+                            <th>Lump Sum Prepayment</th>
+                            <th>Total Principal Paid</th>
+                            <th>Interest Paid</th>
+                            <th>Ending Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Amortization rows will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
